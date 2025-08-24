@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="./img/favicon.png" type="image/png" />
+    <title>Sobre MoviesDB</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div class="logo"><img src="./img/titulo.png" alt="" /></div>
+      <ul>
+        <li><span id="indexHome" class="index">Inicio</span></li>
+        <li><span id="indexMenu" class="index">Menú Principal</span></li>
+        <li><span id="indexAddMovie" class="index">Añadir película</span></li>
+        <li><span id="indexSearch" class="index">Buscar</span></li>
+        <li><span id="indexList" class="index">Ver Lista</span></li>
+      </ul>
+    </nav>
+
+    <section id="home">
+      <h2>Sobre el Proyecto</h2>
+      <p class="content">
+        Programa que gestiona la base de datos de una colección de películas.
+        Incluye un buscador que permite filtrar entre los campos de los
+        registros. El listado completo se puede exportar en formato tabla xlsx o
+        en formato CSV para importaciones a bases de datos. Las fichas de las
+        películas presentan sus datos junto con el póster, además de un botón
+        que abre una ventana para la edición de los datos del registro.
+      </p>
+      <p class="content clearMargin">
+        Es necesario tener MySql (server o worbench) instalado y previamente
+        configurado el acceso a la base de datos (por defecto es el puerto local
+        3306). Una vez importado el archivo <i>backupMovies.sql</i> con los
+        siguientes datos de acceso por defecto, ya se puede comenzar a trabajar
+        en MoviesDB:
+      </p>
+      <ul>
+        <li>Nombre de usuario: adminFilm</li>
+        <li>Clave de acceso: Filmoteca;</li>
+      </ul>
+      <p class="content">
+        Si hay algún error de acceso después de la importación del backup, se
+        debe crear manualmente el usuario administrador a través de MySql usando
+        los datos de acceso mencionados.
+      </p>
+      <p class="content">
+        MoviesDB es un proyecto personal sin ningún propósito comercial. Para
+        cualquier duda o consulta visite la sección de contacto
+      </p>
+    </section>
+
+    <section id="menu">
+      <h2>Menú Principal</h2>
+      <img style="width: 700px; height: auto;" src="./img/app/principal.png" alt="" title="Menú Principal" />
+      <p class="content">
+        Primera ventana que aparece al iniciar el programa. Desde aquí accedemos
+        a sus funciones, explicadas en los apartados de este manual. Pulsa
+        cualquier botón y se abrirá su correspondiente ventana:
+      </p>
+      <div class="centerList">
+        <ul id="buttons" class="formatList">
+          <li>
+            <span class="bold">+ Añadir Película:</span> Ventana para dar el
+            alta a un nuevo registro en la base de datos.
+          </li>
+          <li>
+            <span class="bold">Buscar:</span> Busca cualquier película en la
+            base de datos seleccionando un filtro.
+          </li>
+          <li>
+            <span class="bold">Ver Lista:</span> Muestra un listado completo de
+            todos los registros en la base de datos con opciones de exportación.
+          </li>
+        </ul>
+      </div>
+      <p class="content">
+        Pulsando el botón
+        <span class="bold">Ayuda</span> se abrirá esta misma web en su navegador
+        predeterminado. Para salir de la aplicación cierra esta ventana o pulsa
+        sobre el botón <span class="bold">Salir</span>.
+      </p>
+    </section>
+
+    <section id="addMovie">
+      <h2>Añadir Película</h2>
+      <img
+        style="width: 500px; height: auto"
+        src="./img/app/addPelicula.png"
+        alt=""
+        title="Añadir Película"
+      />
+      <p class="content">
+        Para añadir una nueva película a la base de datos, rellena los campos
+        correspondientes. Todos los campos son obligatorios a excepción de la
+        <i>duración</i> y la <i>URL</i>. Se pueden modificar más tarde.
+      </p>
+      <ul id="dat" class="formatList">
+        <li><span class="bold">Título:</span> Nombre de la película.</li>
+        <li>
+          <span class="bold">Año de estreno:</span> Año en el que se estrenó la
+          película en cines o cualquier otro formato.
+        </li>
+        <li>
+          <span class="bold">Dirección:</span> Nombre de la persona a cargo de
+          la realización de la película.
+        </li>
+        <li>
+          <span class="bold">Sección:</span> Numeración para la ubicación física
+          en la estantería.
+        </li>
+        <li>
+          <span class="bold">Duración:</span> Tiempo total de la película
+          (minutos).
+        </li>
+        <li>
+          <span class="bold">URL:</span> Enlace web hacia una ficha más
+          detallada (Filmaffinity, Wikipedia, IMDB...).
+        </li>
+      </ul>
+      <p class="content clearBottom">
+        El botón <span class="bold">Portada</span> abre la carpeta
+        <i>posters</i> en el explorador del sistema.
+      </p>
+      <p id="exPoster" class="content">
+        Aquí es donde se deben añadir (opcionalmente) las imágenes de las
+        portadas para la ficha de MoviesDB.
+      </p>
+      <img
+        id="example"
+        src="./img/app/Ejemplo.png"
+        alt=""
+        title="Portada de Ejemplo"
+      />
+      <p class="content clearMargin">
+        El tamaño de las imágenes debe ser de
+        <span class="bold">565 píxeles de alto</span> y no sobrepasar los
+        <span class="bold">460 píxeles de ancho</span>. La portada debe tener
+        exactamente el mismo <span class="bold">nombre</span> que el título de
+        la película, de tal forma que si guardamos una película llamada
+        <i>Ejemplo</i>, la imagen para su portada debería llamarse
+        <i>Ejemplo</i>.
+      </p>
+      <div id="advice">
+        <img
+          class="advice"
+          src="./img/app/adviceAdd.png"
+          alt=""
+          title="Mensaje de alta correcta"
+        />
+        <p class="content clearMargin" style="clear: left">
+          Una vez con todo listo, pulsa <span class="bold">Aceptar</span> para
+          proceder con el alta de la película. Si todo va bien, aparecerá un
+          mensaje informando del éxito. Si no aparece este mensaje, revisa que
+          todos los datos se han escrito correctamente.
+        </p>
+        <p class="content" style="clear: both">
+          Pulsa <span class="bold">Volver</span> o cierra la ventana
+          <i>Añadir Película</i> para volver al menú principal en cualquier
+          momento. Si lo haces sin aceptar el alta, los datos escritos en los
+          campos no se guardarán.
+        </p>
+      </div>
+    </section>
+
+    <section id="search">
+      <h2>Buscar</h2>
+      <img src="./img/app/buscar.png" alt="" title="Buscar" />
+      <p class="content">
+        Realiza una búsqueda en los registros de la base de datos. Selecciona el
+        campo de la película por el que quieres filtrar la búsqueda, escribe en
+        el cuadro de texto y pulsa
+        <span class="bold">Buscar</span>.
+      </p>
+      <img
+        src="./img/app/resultadoBuscar.png"
+        alt=""
+        title="Lista con resultados"
+      />
+      <p class="content">
+        Se mostrará una lista con todos los resultados que coincidan con el
+        valor introducido. El número de la izquierda es el código id del
+        registro.
+      </p>
+      <p>
+        Nota: Al filtrar por año se mostrarán todas las películas estrenadas
+        <span class="bold">a partir</span> del valor introducido. Añadiendo el
+        año a la derecha del título.
+      </p>
+      <p class="content">
+        El botón <span class="bold">Mostrar todo</span> abrirá esta misma
+        ventana con la lista completa de todas las películas en la base de
+        datos:
+      </p>
+      <img
+        src="./img/app/resultadoBuscarAll.png"
+        alt=""
+        title="Lista con resultados"
+      />
+      <p class="content">
+        Selecciona cualquier película y pulsa el botón
+        <span class="bold">Ficha</span> para dirigirte a una ventana con sus
+        datos:
+      </p>
+      <img
+        style="width: 900px; height: auto"
+        src="./img/app/ficha.png"
+        alt=""
+        title="Ficha de película"
+      />
+      <p class="content">
+        Aquí verás información de la película. Puedes pulsar el botón
+        <span class="bold">Carpeta Pósters</span> para la gestión de la portada
+        (explicado en el apartado <span id="posterInfo">Añadir Película</span>).
+      </p>
+      <p class="content clearMargin">
+        Pulsando el botón <span class="bold">Editar</span> accederás a la
+        ventana para modificar los datos de la película:
+      </p>
+      <img
+        style="width: 500px; height: auto"
+        src="./img/app/modificarFicha.png"
+        alt=""
+        title="Modificar datos"
+      />
+      <p class="content">
+        Edita cualquier campo y pulsa <span class="bold">Modificar</span> para
+        sobreescribir los datos del registro.
+      </p>
+      <img
+        src="./img/app/adviceModificar.png"
+        alt=""
+        title="Mensaje de modificacón correcta"
+      />
+      <p class="content">
+        Verás este mensaje si la modificacón se ha efectuado correctamente. Si
+        no aparece, comprueba que los datos están en el formato correcto.
+      </p>
+      <p class="content clearMargin">
+        Pulsa <span class="bold">Volver</span> o cierra la ventana de edición
+        para volver a la ficha en cualquier momento.
+      </p>
+    </section>
+
+    <section id="list">
+      <h2>Ver Lista</h2>
+      <img
+        style="width: 850px; height: auto"
+        src="./img/app/verLista.png"
+        alt=""
+        title="Ver Lista"
+      />
+      <p class="content">
+        Aquí se muestran todos los registros de la base de datos ordenados
+        alfabéticamente por el título de la película.
+      </p>
+      <p class="content clearMargin">
+        Esta ventana incluye dos botones de exportación:
+      </p>
+      <p class="content clearMargin">
+        <span class="bold">Exportar Excel</span>
+      </p>
+      <img
+        style="width: 600px; height: auto"
+        src="./img/app/excel.png"
+        alt=""
+        title="Tabla exportada"
+      />
+      <p class="content">
+        Se creará un archivo llamado <i>Peliculas_Tabla.xlsx</i> con el
+        contenido organizado en forma de tabla editable de Excel.
+      </p>
+      <p class="content clearMargin">
+        <span class="bold">Exportar CSV</span>
+      </p>
+      <img
+        style="width: 900px; height: auto"
+        src="./img/app/CSV.png"
+        alt=""
+        title="CSV exportado"
+      />
+      <p class="content">
+        Crea un archivo de texto llamado <i>CSVPeliculas.csv</i>. Todo el
+        contenido es exportado a un formato legible por distintos gestores de
+        Bases de Datos, permitiendo futuras importaciones a otras BD para
+        poblarlas.
+      </p>
+      <img
+        src="./img/app/adviceExport.png"
+        alt=""
+        title="Mensaje de exportación correcta"
+      />
+      <p class="content">
+        Independientemente de la opción que elijas para exportar, verás este
+        mensaje cuando se genere el archivo. Haz click sobre
+        <span class="bold">Ir a la carpeta</span> para abrir la carpeta
+        <i>Listas</i> -ubicada dentro del proyecto- en el explorador de tu
+        equipo.
+      </p>
+      <p class="content clearMargin">
+        Los archivos de exportación siempre se guardarán en esa carpeta. Al
+        exportar un nuevo archivo, sustituye al anterior actualizándolo. Si
+        quieres conservar archivos anteriores, modifica sus nombres o cópialos a
+        otra carpeta.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Contacto</h2>
+      <p>
+        Email:
+        <a href="mailto:andres.mrom@gmail.com" title="mail to"
+          >andres.mrom@gmail.com</a
+        >
+      </p>
+      <p>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=andres.mrom@gmail.com"
+          target="_blank"
+          ><img src="./img/gmail.png" alt="" title="gmail"
+        /></a>
+        <a target="_blank" href="https://github.com/Andy-McFly"
+          ><img src="./img/github.png" alt="" title="Perfil GitHub"
+        /></a>
+        <a href="https://linkedin.com/in/tuusuario" target="_blank"
+          ><img src="./img/linkedin.png" alt="" title="Perfil Linkedin"
+        /></a>
+      </p>
+    </section>
+
+    <div class="up">
+      <span id="scrollUp">Subir</span>
+    </div>
+
+    <footer>
+      <p>
+        © 2025 Andrés Martínez Romero | <span id="contactInfo">Contacto</span>
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

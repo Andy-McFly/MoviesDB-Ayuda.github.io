@@ -1,0 +1,184 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    text-align: center;
+    font-family: 'Inter';
+    background-color: rgb(203, 205, 167);
+}
+
+nav{
+    background-color: rgb(127, 127, 161);
+    box-shadow: 0px 0px 25px rgb(127, 127, 161);
+}
+
+nav ul{
+    display: flex;
+    background-color: rgb(127, 127, 161);
+    color: rgb(66, 66, 84);
+    margin-top: 30px;
+    margin-left: 10px;
+    list-style: none;
+}
+
+nav li{
+    font-size: 110%;
+    font-weight: 500;
+    padding: 15px;
+}
+
+nav .index{
+    cursor: pointer;
+    transition: 300ms;
+}
+
+nav .index:hover{
+    color: rgb(187, 187, 223);
+    text-shadow: 0px 0px 8px rgb(187, 187, 223);
+    transition: 300ms;
+}
+
+h2{
+    margin-top: 100px;
+    padding: 30px;
+}
+
+.bold{
+    font-weight: 600;
+}
+
+section{
+    display: none;
+    font-size: 110%;
+}
+
+section img{
+    border: 3px solid rgb(147, 148, 116);
+    border-radius: 5px;
+    box-shadow: 0px 0px 15px rgb(147, 148, 116);
+}
+
+#example{
+    float: left;
+    width: 20%;
+    min-width: 200px;
+    height: auto;
+    margin-left: 10%;
+    margin-right: 50px;
+    margin-bottom: 100px;
+}
+
+.advice{
+    clear: both;
+    float: right;
+    width: 20%;
+    min-width: 200px;
+    height: auto;
+    margin-right: 10%;
+    margin-left: 50px;
+    margin-bottom: 50px;
+}
+
+section ul{
+    width: 250px;
+    text-align: justify;
+    display: inline-block;
+    list-style: none;
+    background-color: rgb(189, 190, 152);
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.formatList{
+    width: 500px;
+    line-height: 30px;
+}
+
+.content{
+    text-align: justify;
+    padding: 50px;
+    line-height: 25px;
+    text-indent: 2em;
+    margin-left: 20%;
+    margin-right: 20%;
+}
+
+.clearMargin{
+    padding-top: 0px;
+}
+
+.clearBottom{
+    padding-bottom: 0px;
+}
+
+#posterInfo{
+    cursor: pointer;
+    color: rgb(66, 66, 84);
+    font-weight: 500;
+}
+
+#posterInfo:hover{
+    color: rgb(140, 140, 177);
+    transition: 300ms;
+}
+
+#contact img{
+    width: 35px;
+    margin: 10px;
+}
+
+#contact p{
+    padding-bottom: 30px;
+    font-size: 120%;
+}
+
+#contact a{
+    text-decoration: none;
+    font-weight: 500;
+    color: #0077cc;
+}
+
+#contactInfo{
+    cursor: pointer;
+    transition: 300ms;
+}
+
+#contactInfo:hover{
+    color: rgb(141, 141, 141);
+    text-shadow: 0px 0px 1px rgb(187, 187, 223);
+    transition: 300ms;
+}
+
+.up{
+    margin-top: 50%;
+    margin-right: 50px;
+    text-align: right;
+}
+
+.up span{
+    cursor: pointer;
+    color: rgb(66, 66, 84);
+    background-color: rgb(127, 127, 161);
+    border-radius: 25px;
+    font-size: 110%;
+    font-weight: 500;
+    padding: 15px;
+    transition: 300ms;
+}
+
+.up span:hover{
+    color: rgb(187, 187, 223);
+    text-shadow: 0px 0px 8px rgb(187, 187, 223);
+    border-radius: 13px;
+    transition: 300ms;
+}
+
+footer{
+    background-color: rgb(66, 66, 84);
+    color: whitesmoke;
+    padding: 15px;
+    margin-top: 100px;
+    margin-bottom: 0px;
+}
